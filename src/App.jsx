@@ -1,6 +1,3 @@
-
-
-
 import AboutPage from './pages/AboutPage'
 import BlogPage from './pages/BlogPage'
 import HomePage from './pages/HomePage'
