@@ -3,7 +3,7 @@ import AppHeader from "./AppHeader";
 
 export default function AppLayout() {
   return (
-    <div>
+    <div className="d-flex flex-column min-vh-100 flex-grow-1  ">
         
         <AppHeader/>
         <main className ="flex-grow-1">
