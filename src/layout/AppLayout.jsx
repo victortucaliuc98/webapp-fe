@@ -1,10 +1,12 @@
 import { Outlet } from "react-router-dom";
+import AppHeader from "./AppHeader";
 
 export default function AppLayout() {
   return (
     <div>
-        <header>App Header</header>;
-        <main>
+        
+        <AppHeader/>
+        <main className ="flex-grow-1">
             <Outlet/>
         </main>
         <footer>app Footer</footer>;
