@@ -9,7 +9,7 @@ export default function NotFound() {
         404 - Page not found
         </h1>
         <p>Are you sure what are you looking for is on this site?</p>
-        <Link to ="/">Back to home</Link>
+        <Link className="btn btn-info" to ="/">Back to home</Link>
         </section>
   );
 }
