@@ -4,6 +4,7 @@ import AboutPage from './pages/AboutPage'
 import BlogPage from './pages/BlogPage'
 import HomePage from './pages/HomePage'
 import NotFound from './pages/NotFound'
+import SinglePostPage from './pages/SinglePostPage'
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/blog" element={<BlogPage />} />
+        <Route path="/blog/:id" element={<SinglePostPage />} />
         <Route path="*" element={<NotFound />} />
 
         </Route>
