@@ -12,7 +12,11 @@ const navLinks =[
     {
     label: 'Blog',
     path:'/blog'
-    }
+    },
+    {
+    label: 'New Post',
+    path:'/new-post'
+    },
 ]
 export default function AppHeader() {
   return (
