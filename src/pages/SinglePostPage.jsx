@@ -1,35 +1,68 @@
-import { useEffect } from "react"
-import { useState } from "react"
-import { useParams } from "react-router-dom"
+import { useEffect, useState } from "react"
+import { useParams, useNavigate } from "react-router-dom"
 import { backendApi } from "../libs/vars"
 import Loader from "../components/ui/loader"
+import { Pen } from "lucide-react"
+import Alert from "../components/ui/alert"
 
 export default function SinglePostPage() {
-    const {id} = useParams()
-    const {post, setPost}= useState(null)
-    const [isLoading, setIsLoading] = useState(false);
+    const navigate = useNavigate()
+    const { id } = useParams()
+    const [post, setPost] = useState(null)
+    const [isLoading, setIsLoading] = useState(false)
+    const [error, setError] = useState('')
 
-    //prendi dati dall' API
-    // fetch()
-    useEffect( ()=>{
-
-      async function fetchPost(){
+    // prendi dati dall' API
+    useEffect(() => {
+      async function fetchPost() {
         setIsLoading(true)
-         const response = await fetch(`${backendApi}posts/${id}`)
-         const data = await response.json()
-        console.log(data);
-        setIsLoading(false)
+        setError('')
+        try {
+          const response = await fetch(`${backendApi}posts/${id}`)
+          if (!response.ok) {
+            if (response.status === 404 || response.status === 400) {
+              navigate('/404')
+              return
+            } else {
+              throw new Error('Error fetching data, please try later')
+            }
+          }
+          const data = await response.json()
+          console.log(data)
+          setPost(data)
+        } catch (e) {
+          console.log(e.message)
+          setError(e.message)
+        } finally {
+          setIsLoading(false)
+        }
       }
       fetchPost()
-    }, [id])
+    }, [id, navigate])
 
+    return (
+      <section className="container">
+        {isLoading && <Loader />}
 
-  return (
-    <section className="container">
-        <h1>
-           Post Title {id}
-        </h1>
-        {isLoading && <Loader/>}
-    </section>
-  )
+        {error !== '' && <Alert type="danger">{error}</Alert>}
+        
+        {post !== null && (
+          <>
+            <h1>{post.title}</h1>
+            <div className="d-flex gap-2 align-items-center">
+              {post.category && (
+                <span className="badge text-bg-info text-uppercase">
+                  {post.category.name || post.category}
+                </span>
+              )}
+              <Pen size={16} className="me-2" />
+              {post.createdAt && (
+                <span>{new Date(post.createdAt).toLocaleDateString('it-IT')}</span>
+              )}
+            </div>
+            <p className="mt-3">{post.content}</p>
+          </>
+        )}
+      </section>
+    )
 }
