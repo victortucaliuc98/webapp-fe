@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { useParams, useNavigate } from "react-router-dom"
+import { useParams, useNavigate, Link } from "react-router-dom"
 import { backendApi } from "../libs/vars"
 import Loader from "../components/ui/loader"
 import { Pen } from "lucide-react"
@@ -60,6 +60,7 @@ export default function SinglePostPage() {
               {post.createdAt && (
                 <span>{new Date(post.createdAt).toLocaleDateString('it-IT')}</span>
               )}
+              <Link to={`/update-post/${id}` }className="btn btn-info">Edit post</Link>
               <DeletePost id={id} />
             </div>
             <p className="mt-3">{post.content}</p>

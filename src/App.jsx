@@ -6,6 +6,7 @@ import HomePage from './pages/HomePage'
 import NotFound from './pages/NotFound'
 import SinglePostPage from './pages/SinglePostPage'
 import NewPostPage from './pages/NewPostPage'
+import UpdatePostPage from './pages/UpdatePostPage'
 
 function App() {
   return (
@@ -18,6 +19,8 @@ function App() {
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/blog/:id" element={<SinglePostPage />} />
         <Route path="/new-post" element={<NewPostPage />} />
+        <Route path="/update-post/:id" element={<UpdatePostPage />} />
+
 
         <Route path="*" element={<NotFound />} />
 
