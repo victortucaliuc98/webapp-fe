@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { backendApi } from "../libs/vars"
 import Loader from "../components/ui/loader"
 import { useNavigate } from "react-router-dom"
+import { toast } from "react-toastify"
 
 export default function NewPostPage() {
     const navigate = useNavigate();
@@ -53,6 +54,7 @@ export default function NewPostPage() {
 
       const data = await response.json()
       navigate(`/blog/${data.id}`)
+      toast.success('Post created successfully')
     } catch (err) {
       console.error('Error creating post:', err)
     }

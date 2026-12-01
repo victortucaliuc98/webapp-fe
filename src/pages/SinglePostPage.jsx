@@ -4,6 +4,7 @@ import { backendApi } from "../libs/vars"
 import Loader from "../components/ui/loader"
 import { Pen } from "lucide-react"
 import Alert from "../components/ui/alert"
+import DeletePost from "../components/features/DeletePost"
 
 export default function SinglePostPage() {
     const navigate = useNavigate()
@@ -59,6 +60,7 @@ export default function SinglePostPage() {
               {post.createdAt && (
                 <span>{new Date(post.createdAt).toLocaleDateString('it-IT')}</span>
               )}
+              <DeletePost id={id} />
             </div>
             <p className="mt-3">{post.content}</p>
           </>
