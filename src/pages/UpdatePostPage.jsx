@@ -7,7 +7,7 @@ export default function UpdatePostPage() {
   return (
     <section className="container py-4">
       <h1>Update your post {id}</h1>
-      <PostForm postId={id} />
+      <PostForm updateId={id} />
     </section>
   )
 }
