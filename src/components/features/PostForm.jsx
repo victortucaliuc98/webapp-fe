@@ -4,7 +4,7 @@ import Loader from "../ui/loader"
 import { useNavigate } from "react-router-dom"
 import { toast } from "react-toastify"
 
-export default function PostForm(updateId) {
+export default function PostForm({updateId}) {
       const navigate = useNavigate();
     const [fields, setFields] = useState({
       title: '',
@@ -23,7 +23,7 @@ export default function PostForm(updateId) {
         const data = await response.json()
         setCategories(data)
         if(updateId) {
-            const response = await fetch(`${backendApi}posts/${updateId.updateId}`)
+            const response = await fetch(`${backendApi}posts/${updateId}`)
             const postData = await response.json()
             setFields({
               title: postData.title,
@@ -43,30 +43,22 @@ export default function PostForm(updateId) {
     }, [updateId])
 
       async function handleSubmit(e){
-    e.preventDefault();
-        const callURL = updateId ? `${backendApi}posts/${updateId.updateId}` : `${backendApi}posts`;
+        e.preventDefault();
+        const callURL = updateId 
+        ? `${backendApi}posts/${updateId}` 
+        : `${backendApi}posts`;
         const method = updateId ? 'PATCH' : 'POST';
-    console.log(fields);
-
-    try {
-      const response = await fetch(callURL, {
-          method,
+        
+        const response = await fetch(callURL, {
+          method: method,
           body: JSON.stringify(fields),
-          headers : {
-              'Content-Type': 'application/json'
-          }
-      })
-
-      if (!response.ok) {
-        throw new Error('Error creating post')
-      }
-
-      const data = await response.json()
-      navigate(`/blog/${data.id}`)
-      toast.success('Post created successfully')
-    } catch (err) {
-      console.error('Error creating post:', err)
-    }
+          headers: {
+            'Content-Type': 'application/json'
+          },
+        });
+        const data = await response.json();
+        navigate(`/blog/${data.id}`);
+    
   }
   return(
           <form onSubmit={handleSubmit}>
