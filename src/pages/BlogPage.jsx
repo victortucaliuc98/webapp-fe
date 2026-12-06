@@ -4,6 +4,8 @@ import { ArrowRight } from "lucide-react"
 import { backendApi } from "../libs/vars"
 import Loader from "../components/ui/loader";
 
+import placeholder from "../assets/no-image.png"
+
 export default function BlogPage(){
     const[posts, setPosts]  = useState([]);
     const [isLoading, setIsLoading] = useState(false);
@@ -37,6 +39,7 @@ export default function BlogPage(){
 
                     <div className="col" key ={post.id}>
                         <div className="card h-100">
+                            <img src={post.image ? backendApi + post.image : placeholder} alt={post.title} />
                             <div className="card-body">
                                 <h3 className="h5">{post.title}</h3>
                             </div>

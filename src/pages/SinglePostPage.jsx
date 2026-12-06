@@ -62,7 +62,9 @@ export default function SinglePostPage() {
               )}
               <Link to={`/update-post/${id}` }className="btn btn-info">Edit post</Link>
               <DeletePost id={id} />
+              
             </div>
+            {post.image && (<img className="img-fluid mb-3 mt-3" src={backendApi + post.image} alt={post.title} />)}
             <p className="mt-3">{post.content}</p>
           </>
         )}
