@@ -10,7 +10,8 @@ export default function PostForm({updateId}) {
       title: '',
       content: '',
       isPublic: false,
-      categoryId: 0
+      categoryId: 0,
+      image: null
     })
     const [categories, setCategories] = useState([])
     const [isLoading, setIsLoading] = useState(false)
@@ -48,13 +49,21 @@ export default function PostForm({updateId}) {
         ? `${backendApi}posts/${updateId}` 
         : `${backendApi}posts`;
         const method = updateId ? 'PATCH' : 'POST';
+
+        const formData = new FormData();
+
+        for (const key in fields){
+
+          if(fields[key] !== null) {
+
+            formData.append(key, fields[key]);
+          }
+        }
         
         const response = await fetch(callURL, {
           method: method,
-          body: JSON.stringify(fields),
-          headers: {
-            'Content-Type': 'application/json'
-          },
+          body: formData,
+         
         });
         const data = await response.json();
         navigate(`/blog/${data.id}`);
@@ -120,6 +129,19 @@ export default function PostForm({updateId}) {
               </option>
             ))}
           </select>
+        </div>
+        <div className="mb-4">
+          <label htmlFor="image" className="form-label">
+            Post Image
+          </label>
+          <input
+            type="file"
+            id="image"
+            className="form-control"
+            accept="image/*"
+            onChange={(e) => setFields((actual) => ({ ...actual, image: e.target.files[0] }))}
+          />
+        
         </div>
         <button type="submit" className="btn btn-info">Create post</button>
       </form>
