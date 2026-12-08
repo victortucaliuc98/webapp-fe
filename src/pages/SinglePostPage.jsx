@@ -1,13 +1,16 @@
 import { useEffect, useState } from "react"
 import { useParams, useNavigate, Link } from "react-router-dom"
 import { backendApi } from "../libs/vars"
+import { useAuth0 } from "@auth0/auth0-react"
 import Loader from "../components/ui/loader"
 import { Pen } from "lucide-react"
 import Alert from "../components/ui/alert"
 import DeletePost from "../components/features/DeletePost"
 
+
 export default function SinglePostPage() {
     const navigate = useNavigate()
+    const { isAuthenticated } = useAuth0()
     const { id } = useParams()
     const [post, setPost] = useState(null)
     const [isLoading, setIsLoading] = useState(false)
@@ -60,9 +63,14 @@ export default function SinglePostPage() {
               {post.createdAt && (
                 <span>{new Date(post.createdAt).toLocaleDateString('it-IT')}</span>
               )}
-              <Link to={`/update-post/${id}` }className="btn btn-info">Edit post</Link>
-              <DeletePost id={id} />
-              
+                {isAuthenticated && (
+                  <Link to={`/update-post/${id}`} className="btn btn-info">
+                    Edit post
+                  </Link>
+                )}
+                {isAuthenticated && (
+                  <DeletePost id={id} />
+                )}
             </div>
             {post.image && (<img className="img-fluid mb-3 mt-3" src={backendApi + post.image} alt={post.title} />)}
             <p className="mt-3">{post.content}</p>

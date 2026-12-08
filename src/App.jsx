@@ -7,6 +7,7 @@ import NotFound from './pages/NotFound'
 import SinglePostPage from './pages/SinglePostPage'
 import NewPostPage from './pages/NewPostPage'
 import UpdatePostPage from './pages/UpdatePostPage'
+import LoginPage from './pages/LoginPage'
 
 function App() {
   return (
@@ -20,8 +21,8 @@ function App() {
         <Route path="/blog/:id" element={<SinglePostPage />} />
         <Route path="/new-post" element={<NewPostPage />} />
         <Route path="/update-post/:id" element={<UpdatePostPage />} />
-
-
+        <Route path="/login" element={<LoginPage />} /> //piu difficile è il link meglio è
+//tutto sopra il notfound altrimenti non viene trovato e quindi non viene renderizzato
         <Route path="*" element={<NotFound />} />
 
         </Route>

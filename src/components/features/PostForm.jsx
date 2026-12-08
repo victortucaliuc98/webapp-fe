@@ -3,9 +3,12 @@ import { backendApi } from "../../libs/vars"
 import Loader from "../ui/loader"
 import { useNavigate } from "react-router-dom"
 import { toast } from "react-toastify"
+import { useAuth0 } from "@auth0/auth0-react"
+import isLoading from "../ui/loader"
 
 export default function PostForm({updateId}) {
       const navigate = useNavigate();
+      const { isAuthenticated } = useAuth0();
     const [fields, setFields] = useState({
       title: '',
       content: '',
@@ -46,6 +49,13 @@ export default function PostForm({updateId}) {
       fetchData()
     }, [updateId])
 
+    useEffect(() => {
+      if (!isLoading && !isAuthenticated) {
+        navigate('/404')
+      }
+    }
+, [isLoading, isAuthenticated, navigate])
+
       async function handleSubmit(e){
         e.preventDefault();
         const callURL = updateId 
@@ -71,6 +81,11 @@ export default function PostForm({updateId}) {
         const data = await response.json();
         navigate(`/blog/${data.id}`);
     
+  }
+
+
+  if(isLoading){
+    return <Loader/>
   }
   return(
           <form onSubmit={handleSubmit}>
