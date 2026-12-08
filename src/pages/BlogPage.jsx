@@ -39,7 +39,7 @@ export default function BlogPage(){
 
                     <div className="col" key ={post.id}>
                         <div className="card h-100">
-                            <img src={post.image ? backendApi + post.image : placeholder} alt={post.title} />
+                            <img width="150" src={post.image ? backendApi + post.image : placeholder} alt={post.title} />
                             <div className="card-body">
                                 <h3 className="h5">{post.title}</h3>
                             </div>

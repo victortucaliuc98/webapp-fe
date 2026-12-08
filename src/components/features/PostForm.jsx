@@ -14,6 +14,7 @@ export default function PostForm({updateId}) {
       image: null
     })
     const [categories, setCategories] = useState([])
+    const [actualImage, setActualImage] = useState(null)
     const [isLoading, setIsLoading] = useState(false)
   
     useEffect(() => {
@@ -32,6 +33,8 @@ export default function PostForm({updateId}) {
               isPublic: postData.isPublic,
               categoryId: postData.category.id
             })
+
+            setActualImage(postData.image)
         }else{
 
           setFields((actual) => ({ ...actual, categoryId: data[0].id}))
@@ -132,8 +135,13 @@ export default function PostForm({updateId}) {
         </div>
         <div className="mb-4">
           <label htmlFor="image" className="form-label">
-            Post Image
+            post image
           </label>
+          <div className="d-flex gap-2 align-items-center mb-2">
+
+          {updateId && actualImage && <img src={backendApi + actualImage} alt="Post" className="img-fluid mb-2" width="150" />}
+          <br />
+          </div>
           <input
             type="file"
             id="image"
@@ -143,7 +151,7 @@ export default function PostForm({updateId}) {
           />
         
         </div>
-        <button type="submit" className="btn btn-info">Create post</button>
+        <button type="submit" className="btn btn-info">{updateId ? 'Update' : 'Create'} post</button>
       </form>
   ) 
 }
